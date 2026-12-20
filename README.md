@@ -10,11 +10,15 @@ While fixing [emacs-everywhere](https://github.com/tecosaur/emacs-everywhere) on
 
 Requires the Emacs server (`M-x server-start`), Accessibility permission for Emacs (System Settings > Privacy & Security > Accessibility), and `pandoc` for Markdown output.
 
+emacs-everyplace is not on MELPA. On Emacs 30 or later, install it from GitHub with use-package:
+
 ```elisp
 (use-package emacs-everyplace
-  :load-path "~/git/emacs-everyplace"
+  :vc (:url "https://github.com/wchmb/emacs-everyplace" :rev :newest)
   :commands emacs-everyplace)
 ```
+
+On Emacs 29, run `M-x package-vc-install RET https://github.com/wchmb/emacs-everyplace` instead.
 
 Bind a global hotkey to `emacsclient --eval "(emacs-everyplace)"`, for example in skhd:
 
